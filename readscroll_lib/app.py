@@ -220,6 +220,27 @@ def main(argv: list[str] | None = None) -> int:
                 entry_pending = False
 
             if args.calibrate:
+                # Mirror the live-mode return-guard state machine so this
+                # readout matches real behaviour (guard_dir otherwise stays
+                # 0 here and the "guard (return)" state is unreachable).
+                if not entry_pending:
+                    if abs(offset) <= deadzone:
+                        if was_scrolling:
+                            was_scrolling = False
+                            guard_dir = -last_scroll_dir
+                            guard_settle_since_ms = 0.0
+                        if guard_dir != 0:
+                            if guard_settle_since_ms == 0.0:
+                                guard_settle_since_ms = now_ms
+                            elif now_ms - guard_settle_since_ms >= return_guard_ms:
+                                guard_dir = 0
+                                guard_settle_since_ms = 0.0
+                    else:
+                        guard_settle_since_ms = 0.0
+                        live_dir = -1 if offset > 0 else 1
+                        if guard_dir != live_dir:
+                            was_scrolling = True
+                            last_scroll_dir = live_dir
                 wanted_dir = 0 if abs(offset) <= deadzone else (-1 if offset > 0 else 1)
                 blocked = guard_dir != 0 and guard_dir == wanted_dir
                 target_mag = (
