@@ -8,8 +8,8 @@ class WheelInjector:
 
     Registers the full EV_REL (REL_X, REL_Y, REL_WHEEL, REL_WHEEL_HI_RES) and
     EV_KEY (BTN_LEFT, BTN_RIGHT) capability set under the name
-    "readscroll-virtual-mouse", so Fedora KDE Wayland's libinput recognizes it
-    as a complete mouse and never drops scroll events.
+    "readscroll-virtual-mouse", so libinput (in Wayland and X11 sessions
+    alike) recognizes it as a complete mouse and never drops scroll events.
 
     SANITY (accumulator <-> notch relationship): scroll_units(60) followed by
     scroll_units(60) accumulates 2x60 = 120 hi-res units and emits exactly ONE

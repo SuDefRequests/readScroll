@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""readscroll — headless hands-free scrolling for Fedora KDE Plasma (Wayland).
+"""readscroll — headless hands-free scrolling for Linux (any distro, Wayland/X11).
 
 Thin launcher for the readscroll_lib package. All constants live in
 readscroll_lib/config.py, the main loop in readscroll_lib/app.py.
