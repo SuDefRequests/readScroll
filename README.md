@@ -167,7 +167,7 @@ sublicense, and/or sell copies of this software, subject to including the
 copyright and permission notice below. The canonical copy is the
 [`LICENSE`](LICENSE) file in this repository.
 
-Copyright (c) 2026 Suraj
+Copyright (c) 2026 Suraj (SuDefRequests)
 
 <details>
 <summary>Full MIT License text</summary>
@@ -175,7 +175,7 @@ Copyright (c) 2026 Suraj
 ```text
 MIT License
 
-Copyright (c) 2026 Suraj
+Copyright (c) 2026 Suraj (SuDefRequests)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
