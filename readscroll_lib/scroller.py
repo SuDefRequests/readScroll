@@ -63,7 +63,9 @@ class ScrollEngine:
 
             # Ease current velocity toward the target. Use the longer tau when
             # slowing down or reversing so scrolling glides instead of cutting.
-            if target == 0.0 or abs(target) < abs(current) or (target > 0) != (current > 0):
+            if target == 0.0 or abs(target) < abs(current) or (
+                current != 0.0 and (target > 0) != (current > 0)
+            ):
                 tau = TAU_SLOWDOWN_S
             else:
                 tau = TAU_SPEEDUP_S
