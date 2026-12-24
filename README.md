@@ -6,6 +6,12 @@ X11 alike) using a webcam, MediaPipe Hand Landmarker, and a kernel-level
 scroll smoothly — like a trackpad — with tiny finger movements from a reclined
 chair.
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Python 3.12](https://img.shields.io/badge/python-3.12-blue)](#requirements)
+![Platform: Linux](https://img.shields.io/badge/platform-Linux-lightgrey)
+![MediaPipe](https://img.shields.io/badge/mediapipe-HandLandmarker-orange)
+[![Privacy: local only](https://img.shields.io/badge/privacy-local--only-brightgreen)](#privacy)
+
 ## Contents
 
 - [Quick start](#quick-start)
