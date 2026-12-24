@@ -6,6 +6,48 @@ X11 alike) using a webcam, MediaPipe Hand Landmarker, and a kernel-level
 scroll smoothly — like a trackpad — with tiny finger movements from a reclined
 chair.
 
+## Contents
+
+- [Quick start](#quick-start)
+- [Features](#features)
+- [Requirements](#requirements)
+- [Usage](#usage)
+- [Layout](#layout)
+- [Troubleshooting](#troubleshooting)
+
+## Quick start
+
+### 1. Install the Python build prerequisite (Fedora)
+
+```bash
+sudo dnf install -y python3.12-devel
+```
+
+### 2. Clone and install dependencies
+
+```bash
+git clone https://github.com/SuDefRequests/readScroll.git
+cd readscroll
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### 3. (Optional) Add an alias to `~/.bashrc`
+
+```bash
+alias readscroll='~/path/to/readscroll/.venv/bin/python ~/path/to/readscroll/readscroll.py'
+```
+
+### 4. First run — calibrate before you scroll
+
+```bash
+readscroll --calibrate   # live anchor / offset readout, emits no scroll events
+readscroll               # normal mode once the readout looks right
+```
+
+See [Requirements](#requirements) for the full prerequisite list and
+[Usage](#usage) for all flags and gestures.
+
 ## Features
 
 - **No GUI, no disk writes, no network after first run.** Frames are 320×240 @
@@ -33,21 +75,6 @@ chair.
 - `python3.12-devel` (Fedora: `sudo dnf install -y python3.12-devel`) — the
   `evdev` package has no prebuilt Linux wheels and must compile a small C
   extension.
-
-## Install
-
-```bash
-git clone https://github.com/SuDefRequests/readScroll.git
-cd readscroll
-python3.12 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
-
-Optionally add an alias to `~/.bashrc`:
-
-```bash
-alias readscroll='~/path/to/readscroll/.venv/bin/python ~/path/to/readscroll/readscroll.py'
-```
 
 ## Usage
 
@@ -89,6 +116,7 @@ readscroll_lib/
   injector.py            uinput virtual mouse + hi-res wheel events
   scroller.py            120 Hz easing/accumulator thread
   app.py                 main loop, signal handling, shutdown
+tests/                   unittest suite (python -m unittest discover -s tests)
 ```
 
 The `hand_landmarker.task` model is **not** committed (it is fetched from
