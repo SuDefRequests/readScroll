@@ -68,4 +68,7 @@ def speed_for_deflection(extra: float, max_speed: float) -> float:
         return 0.0
     t = min(extra / FULL_SPEED_EXTRA, 1.0)
     smooth = t * t * (3.0 - 2.0 * t)
-    return MIN_SPEED_UPS + (max_speed - MIN_SPEED_UPS) * smooth
+    # Clamp: a max_speed below MIN_SPEED_UPS would otherwise make the curve
+    # DECREASE with deflection (150 at the edge falling to max_speed).
+    effective_max = max(float(max_speed), MIN_SPEED_UPS)
+    return MIN_SPEED_UPS + (effective_max - MIN_SPEED_UPS) * smooth
