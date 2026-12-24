@@ -1,10 +1,14 @@
 # readscroll
 
-Headless, privacy-first, hands-free scrolling for Linux (KDE Plasma Wayland and
-X11 alike) using a webcam, MediaPipe Hand Landmarker, and a kernel-level
-`uinput` virtual mouse. Hold your hand above or below its resting anchor to
-scroll smoothly — like a trackpad — with tiny finger movements from a reclined
-chair.
+Headless, privacy-first, hands-free scrolling for Linux — **any distribution**,
+Wayland or X11 alike — using a webcam, MediaPipe Hand Landmarker, and a
+kernel-level `uinput` virtual mouse. Hold your hand above or below its resting
+anchor to scroll smoothly — like a trackpad — with tiny finger movements from
+a reclined chair.
+
+Developed and tested on Fedora KDE Plasma, but nothing Fedora-specific:
+readscroll relies only on standard Linux kernel interfaces (`/dev/uinput`,
+V4L2 webcam), so it runs the same on any modern distro.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue)](#requirements)
@@ -25,11 +29,21 @@ chair.
 
 ## Quick start
 
-### 1. Install the Python build prerequisite (Fedora)
+### 1. Install the Python 3.12 headers and a C compiler
+
+The `evdev` package compiles a small C extension, so pip needs the Python
+3.12 headers and a C compiler. Pick your distro's equivalent:
 
 ```bash
-sudo dnf install -y python3.12-devel
+# Fedora (tested):
+sudo dnf install -y python3.12-devel gcc
+
+# Debian / Ubuntu:
+sudo apt install -y python3.12-dev build-essential
 ```
+
+On any other distro, install the equivalent Python 3.12 development headers
+and a C compiler with your package manager.
 
 ### 2. Clone and install dependencies
 
