@@ -1,3 +1,5 @@
-mediapipe
-opencv-python-headless
-evdev
+# Pinned to the versions verified in the project venv (Python 3.12) so a
+# fresh install reproduces a working setup instead of drifting with upstream.
+mediapipe==1.2.3
+opencv-python-headless==5.0.0.93
+evdev==2.0.0
