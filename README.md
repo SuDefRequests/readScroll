@@ -78,9 +78,10 @@ See [Requirements](#requirements) for the full prerequisite list and
 - **Smooth hi-res scrolling.** A dedicated 120 Hz thread eases target velocity
   and emits fractional `REL_WHEEL_HI_RES` deltas (one legacy `REL_WHEEL` notch
   per 120 units), so scrolling glides instead of stepping.
-- **Wayland-native.** Scroll events come from a real kernel virtual mouse
-  (`/dev/uinput`), which libinput/KWin treats exactly like physical hardware —
-  works in Brave, Zathura, Konsole, and everywhere else.
+- **Wayland and X11 alike.** Scroll events come from a real kernel virtual
+  mouse (`/dev/uinput`), which libinput treats exactly like physical hardware
+  in any session or desktop environment — browsers, document viewers,
+  terminals, everywhere.
 - **Forgiving gestures.** Deadzone, EMA-smoothed tracking, dynamic anchor,
   auto re-anchor while resting, and a directional return guard that blocks
   only the opposite direction on your way back — same-direction waves work
