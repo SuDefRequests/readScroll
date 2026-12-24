@@ -89,4 +89,22 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default=DEFAULT_MODEL_PATH,
         help="Path to hand_landmarker.task (default: alongside the launcher script).",
     )
-    return parser.parse_args(argv)
+    args = parser.parse_args(argv)
+
+    # Reject nonsensical ranges here (argparse exits 2) instead of letting
+    # them silently corrupt tuning: e.g. a negative deadzone flips the
+    # |offset| <= deadzone test, and --max-speed below the curve minimum
+    # inverts the speed ramp.
+    from .config import MIN_SPEED_UPS
+
+    if args.deadzone < 0:
+        parser.error("--deadzone must be >= 0")
+    if args.max_speed < MIN_SPEED_UPS:
+        parser.error(f"--max-speed must be >= {MIN_SPEED_UPS:.0f}")
+    if args.idle_timeout <= 0:
+        parser.error("--idle-timeout must be > 0")
+    if args.return_guard < 0:
+        parser.error("--return-guard must be >= 0")
+    if not (0.0 < args.smoothing <= 1.0):
+        parser.error("--smoothing must be in (0, 1]")
+    return args
