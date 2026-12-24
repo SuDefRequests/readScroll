@@ -108,13 +108,20 @@ See [Requirements](#requirements) for the full prerequisite list and
 
 ## Requirements
 
-- Linux with `/dev/uinput` (works as a normal user on Fedora; no root — the
-  script refuses to run as root).
-- A webcam at `/dev/video0`.
+readscroll runs on **any modern Linux distribution** (Wayland or X11, any
+desktop environment). It is developed and tested on Fedora KDE Plasma, but
+that is only the test environment — nothing in the code is Fedora-specific.
+You need:
+
+- **Linux with `/dev/uinput`** — standard kernel interface available on every
+  modern distro. Runs as a normal user with no root (the script refuses to run
+  as root); on some distros your user may first need access to `/dev/uinput`
+  via the `input` group or a udev rule — see [Troubleshooting](#troubleshooting).
+- **A webcam at `/dev/video0`** (standard V4L2).
 - **Python 3.12** — MediaPipe does not support Python 3.15 yet.
-- `python3.12-devel` (Fedora: `sudo dnf install -y python3.12-devel`) — the
-  `evdev` package has no prebuilt Linux wheels and must compile a small C
-  extension.
+- **Python 3.12 headers + a C compiler** (e.g. Fedora: `python3.12-devel` +
+  `gcc`, Debian/Ubuntu: `python3.12-dev` + `build-essential`) — the `evdev`
+  package has no prebuilt Linux wheels and must compile a small C extension.
 
 ## Usage
 
