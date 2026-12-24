@@ -10,6 +10,7 @@ chair.
 
 - [Quick start](#quick-start)
 - [Features](#features)
+- [Privacy](#privacy)
 - [Requirements](#requirements)
 - [Usage](#usage)
 - [Layout](#layout)
@@ -66,6 +67,24 @@ See [Requirements](#requirements) for the full prerequisite list and
   instantly, with no pause required.
 - **Clean exits.** Ctrl+C / SIGTERM / 5-minute no-hand idle timeout all release
   the webcam (LED off) and remove the virtual mouse.
+
+## Privacy
+
+**Your camera frames never leave your machine.**
+
+- **Local processing only.** Webcam frames (320×240 @ 30 FPS) are processed
+  in volatile RAM by MediaPipe on your own CPU and are never uploaded,
+  streamed, or written to disk.
+- **No network after first run.** The only outbound request readscroll ever
+  makes is the one-time download of Google's official `hand_landmarker.task`
+  model on first run (URL in `readscroll_lib/config.py`, fetched by
+  `readscroll_lib/model.py`). After that the model is cached locally
+  (`hand_landmarker.task`) and the app runs fully offline.
+- **No tracking.** No telemetry, analytics, ads, accounts, or cloud services
+  of any kind.
+- **Verifiable.** There is exactly one network call in the codebase —
+  `urllib.request.urlopen(MODEL_URL, ...)` in `model.py` — so you can audit
+  this yourself instead of taking our word for it.
 
 ## Requirements
 
