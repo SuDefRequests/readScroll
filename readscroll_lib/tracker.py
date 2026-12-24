@@ -33,7 +33,11 @@ class HandTracker:
         sensitive to small finger waves. point="palm" tracks wrist + middle MCP
         for steadier, larger-scale movement.
         """
-        ids = POINT_MODES.get(point, POINT_MODES["fingertip"])
+        if point not in POINT_MODES:
+            raise ValueError(
+                f"unknown tracking point {point!r}; expected one of {sorted(POINT_MODES)}"
+            )
+        ids = POINT_MODES[point]
         rgb = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2RGB)
         mp_image = self._mp.Image(image_format=self._mp.ImageFormat.SRGB, data=rgb)
         result = self._landmarker.detect_for_video(mp_image, timestamp_ms)
