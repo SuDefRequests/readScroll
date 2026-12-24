@@ -62,7 +62,40 @@ def main(argv: list[str] | None = None) -> int:
         print("[readscroll] Refusing to run as root (uinput works fine unprivileged).", file=sys.stderr)
         return 2
 
-    model_path = ensure_model(args.model)
+    # Install handlers before any device/model setup so an early Ctrl+C
+    # unwinds cleanly instead of printing a traceback.
+    _install_signal_handlers()
+
+    injector = engine = camera = tracker = None
+    try:
+        model_path = ensure_model(args.model)
+        injector = WheelInjector()
+        engine = ScrollEngine(injector)
+        camera = Camera()
+        tracker = HandTracker(model_path)
+    except (Shutdown, KeyboardInterrupt):
+        print("\n[readscroll] Stopped during startup.")
+        if engine is not None:
+            engine.stop()
+        if tracker is not None:
+            tracker.close()
+        if camera is not None:
+            camera.close()
+        if injector is not None:
+            injector.close()
+        return 130
+    except Exception:
+        # A later constructor failing (e.g. no webcam) must not leak the
+        # already-created uinput device / camera.
+        if engine is not None:
+            engine.stop()
+        if tracker is not None:
+            tracker.close()
+        if camera is not None:
+            camera.close()
+        if injector is not None:
+            injector.close()
+        raise
 
     print("[readscroll] Starting: camera 320x240 @ "
           f"{CAM_FPS} FPS, headless, no GUI.")
@@ -83,13 +116,6 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.calibrate:
         print("[readscroll] CALIBRATION MODE — no scroll events will be emitted. Press Ctrl+C to quit.")
-
-    injector = WheelInjector()
-    engine = ScrollEngine(injector)
-    camera = Camera()
-    tracker = HandTracker(model_path)
-
-    _install_signal_handlers()
 
     # Anchor / scroll state (owned by the camera/tracking loop).
     anchor_y: float | None = None
